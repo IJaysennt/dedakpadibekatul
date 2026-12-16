@@ -12,6 +12,12 @@ class OptimizeImagesCommand extends Command
 
     public function handle(): int
     {
+        if (env('VERCEL') || ! is_writable(public_path('images'))) {
+            $this->info('Skipping image optimization on read-only filesystem.');
+
+            return self::SUCCESS;
+        }
+
         if (!extension_loaded('gd')) {
             $this->error('Ekstensi PHP GD belum aktif. Aktifkan extension=gd di php.ini terlebih dahulu.');
             return self::FAILURE;

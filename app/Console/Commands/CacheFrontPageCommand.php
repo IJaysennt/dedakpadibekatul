@@ -16,6 +16,12 @@ class CacheFrontPageCommand extends Command
 
     public function handle(): int
     {
+        if (env('VERCEL') || ! is_writable(public_path())) {
+            $this->info('Skipping static homepage cache on read-only filesystem.');
+
+            return self::SUCCESS;
+        }
+
         $appUrl = (string) config('app.url');
         URL::forceRootUrl($appUrl);
         URL::forceScheme(parse_url($appUrl, PHP_URL_SCHEME) ?: 'http');
