@@ -174,15 +174,9 @@
                                 </span>
                             </div>
 
-                            <!-- Deskripsi & Poin Spesifikasi Singkat -->
+                            <!-- Deskripsi Produk -->
                             <div class="space-y-2.5 text-xs sm:text-sm text-stone-600 leading-relaxed border-b border-stone-200 pb-4">
                                 <p id="productDescDisplay">{{ $firstVariant['description'] }}</p>
-                                <ul class="space-y-1 text-xs text-stone-700">
-                                    <li>&#8226; <strong>{{ $isEn ? 'Texture:' : 'Tekstur:' }}</strong> {{ $isEn ? 'Fine light-brown rice bran powder, free from coarse husk' : 'Serbuk halus coklat muda alami, bebas campuran sekam kasar' }}</li>
-                                    <li>&#8226; <strong>{{ $isEn ? 'Packaging:' : 'Kemasan:' }}</strong> {{ $isEn ? 'Inner protective plastic liner + outer woven sack' : 'Plastik dalam pelindung kelembapan + karung luar' }}</li>
-                                    <li>&#8226; <strong>{{ $isEn ? 'Shelf Life:' : 'Masa Simpan:' }}</strong> {{ $isEn ? 'Up to 1 month in dry storage' : 'Hingga 1 bulan di tempat kering & tidak lembap' }}</li>
-                                    <li>&#8226; <strong>{{ $isEn ? 'Ideal For:' : 'Peruntukan:' }}</strong> {{ $isEn ? 'Chickens, laying ducks, fish aquaculture & livestock' : 'Ayam kampung, itik petelur, ikan budidaya & ruminansia' }}</li>
-                                </ul>
                             </div>
 
                             <!-- PEMILIH UKURAN KEMASAN (GRID ALA UKURAN SEPATU) -->
