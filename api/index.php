@@ -1,5 +1,11 @@
 <?php
 
+// Normalize CGI/serverless server variables so Symfony/Laravel & Livewire PersistentMiddleware
+// always resolve paths cleanly from REQUEST_URI instead of /api/index.php or PATH_INFO.
+$_SERVER['SCRIPT_NAME'] = '/index.php';
+$_SERVER['PHP_SELF'] = '/index.php';
+unset($_SERVER['PATH_INFO'], $_SERVER['ORIG_PATH_INFO']);
+
 // Serve Filament assets generated during Composer install inside the PHP function bundle.
 $uriPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
 if (preg_match('#^/(css|js|fonts)/filament/#', $uriPath)) {
