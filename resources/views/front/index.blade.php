@@ -16,7 +16,7 @@
         $imgKandang    = asset('images/gambar-5-640.webp');
 
         $heroBgUrl = !empty($setting->hero_thumbnail)
-            ? asset('storage/' . $setting->hero_thumbnail)
+            ? \App\Support\MediaStorage::url($setting->hero_thumbnail)
             : (file_exists(public_path('images/hero-dedak-padi-1280.webp'))
                 ? asset('images/hero-dedak-padi-1280.webp')
                 : $imgDistribusi);

@@ -149,7 +149,7 @@
                             <p class="text-xs font-extrabold text-[#3D220F]">{{ __('front.success.proof_attached') }}</p>
                             <p class="text-[11px] text-brand-700">{{ __('front.success.proof_desc') }}</p>
                         </div>
-                        <a href="{{ asset('storage/' . $order->proof) }}"
+                        <a href="{{ \App\Support\MediaStorage::url($order->proof) }}"
                            target="_blank"
                            rel="noopener"
                            class="px-3 py-1.5 rounded-xl bg-white hover:bg-cream-50 border border-cream-300 text-xs font-bold text-[#3D220F] shrink-0 transition">

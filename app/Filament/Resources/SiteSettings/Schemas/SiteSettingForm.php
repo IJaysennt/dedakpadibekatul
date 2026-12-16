@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\SiteSettings\Schemas;
 
+use App\Support\MediaStorage;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -26,7 +27,8 @@ class SiteSettingForm
                         FileUpload::make('web_logo')
                             ->label('Logo Website Minimalis (Berbeda dari Logo Kemasan)')
                             ->image()
-                            ->disk('public')
+                            ->disk(fn () => MediaStorage::uploadDisk())
+                            ->visibility('public')
                             ->directory('settings'),
 
                         TextInput::make('hero_title')
@@ -41,7 +43,8 @@ class SiteSettingForm
                         FileUpload::make('hero_thumbnail')
                             ->label('Foto Kemasan Utama di Hero')
                             ->image()
-                            ->disk('public')
+                            ->disk(fn () => MediaStorage::uploadDisk())
+                            ->visibility('public')
                             ->directory('settings'),
                     ]),
 

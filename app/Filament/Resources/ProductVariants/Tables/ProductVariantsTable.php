@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\ProductVariants\Tables;
 
+use App\Support\MediaStorage;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
@@ -22,7 +23,7 @@ class ProductVariantsTable
         return $table
             ->columns([
                 ImageColumn::make('thumbnail')
-                    ->disk('public')
+                    ->disk(fn (?string $state) => MediaStorage::disk($state))
                     ->label('Foto'),
 
                 TextColumn::make('name')

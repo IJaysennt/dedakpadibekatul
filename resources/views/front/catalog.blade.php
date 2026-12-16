@@ -21,12 +21,12 @@
         $variantItems = $variants->map(function ($v) use ($formatPrice, $defaultGallery, $setting, $isEn) {
             $weightKg = ($v->weight_gram ?? 5000) / 1000;
             $mainImg = !empty($v->thumbnail)
-                ? asset('storage/' . $v->thumbnail)
+                ? \App\Support\MediaStorage::url($v->thumbnail)
                 : $defaultGallery[0];
 
             $extraImgs = collect($v->gallery ?? [])
                 ->filter()
-                ->map(fn ($path) => asset('storage/' . $path))
+                ->map(fn ($path) => \App\Support\MediaStorage::url($path))
                 ->values()
                 ->all();
 

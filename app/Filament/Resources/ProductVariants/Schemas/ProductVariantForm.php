@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\ProductVariants\Schemas;
 
+use App\Support\MediaStorage;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -45,7 +46,8 @@ class ProductVariantForm
                         FileUpload::make('thumbnail')
                             ->label('Foto Kemasan Produk')
                             ->image()
-                            ->disk('public')
+                            ->disk(fn () => MediaStorage::uploadDisk())
+                            ->visibility('public')
                             ->directory('products')
                             ->required(),
 
@@ -54,7 +56,8 @@ class ProductVariantForm
                             ->multiple()
                             ->appendFiles()
                             ->image()
-                            ->disk('public')
+                            ->disk(fn () => MediaStorage::uploadDisk())
+                            ->visibility('public')
                             ->directory('products/gallery')
                             ->maxFiles(5)
                             ->reorderable()

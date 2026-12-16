@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\SiteSettings\Tables;
 
+use App\Support\MediaStorage;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\ImageColumn;
@@ -16,7 +17,7 @@ class SiteSettingsTable
             ->columns([
                 ImageColumn::make('web_logo')
                     ->label('Logo Web')
-                    ->disk('public'),
+                    ->disk(fn (?string $state) => MediaStorage::disk($state)),
 
                 TextColumn::make('brand_name')
                     ->label('Nama Brand'),

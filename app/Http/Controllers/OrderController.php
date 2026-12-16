@@ -6,6 +6,7 @@ use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\ProductVariant;
 use App\Models\SiteSetting;
+use App\Support\MediaStorage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -174,7 +175,7 @@ class OrderController extends Controller
         $proofPath = null;
 
         if ($request->hasFile('proof')) {
-            $proofPath = $request->file('proof')->store('proofs', 'public');
+            $proofPath = $request->file('proof')->store('proofs', MediaStorage::uploadDisk());
         }
 
         $order = DB::transaction(function () use ($validated, $cart, $commonData, $proofPath) {

@@ -233,7 +233,7 @@
                                     <div class="flex items-center gap-3 min-w-0">
                                         <div class="w-11 h-11 rounded-xl skeleton-shimmer border border-cream-300 flex items-center justify-center shrink-0 overflow-hidden">
                                             @if(!empty($item['thumbnail']))
-                                                <img src="{{ asset('storage/' . $item['thumbnail']) }}" alt="{{ $item['name'] }}" class="w-full h-full object-cover">
+                                                <img src="{{ \App\Support\MediaStorage::url($item['thumbnail']) }}" alt="{{ $item['name'] }}" class="w-full h-full object-cover">
                                             @else
                                                 <span class="text-[11px] font-extrabold text-[#3D220F]">{{ $itemWeight }}</span>
                                             @endif

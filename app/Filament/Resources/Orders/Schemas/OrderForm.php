@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Orders\Schemas;
 
 use App\Models\Order;
 use App\Models\ProductVariant;
+use App\Support\MediaStorage;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
@@ -208,7 +209,8 @@ class OrderForm
                                     FileUpload::make('proof')
                                         ->label('Bukti Pembayaran (Jika Transfer)')
                                         ->image()
-                                        ->disk('public')
+                                        ->disk(fn () => MediaStorage::uploadDisk())
+                                        ->visibility('public')
                                         ->directory('proofs')
                                         ->columnSpanFull(),
                                 ]),

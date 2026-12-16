@@ -22,6 +22,13 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        if (config('filesystems.upload_disk') === 's3' && ! env('LIVEWIRE_TEMPORARY_FILE_UPLOAD_DISK')) {
+            config([
+                'livewire.temporary_file_upload.disk' => 's3',
+                'filament.default_filesystem_disk' => 's3',
+            ]);
+        }
+
         Event::listen(RequestHandled::class, function (RequestHandled $event): void {
             if ($event->request->routeIs('front.index', 'front.catalog', 'front.specs')) {
                 $event->response->headers->set('X-Robots-Tag', 'index, follow');

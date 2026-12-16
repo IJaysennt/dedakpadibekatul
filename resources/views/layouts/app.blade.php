@@ -210,7 +210,7 @@
         $emailAddress = trim($setting->email ?? 'nusareach@gmail.com');
         [$emailUser, $emailDomain] = array_pad(explode('@', $emailAddress, 2), 2, '');
         $brandLogoUrl = !empty($setting->web_logo)
-            ? asset('storage/' . $setting->web_logo)
+            ? \App\Support\MediaStorage::url($setting->web_logo)
             : asset('images/logo-web.jpeg');
 
         $rawBrand = strtoupper(trim($setting->brand_name ?? 'DEDAK PADI BEKATUL'));
@@ -435,7 +435,7 @@
                         <div class="flex gap-3.5 p-3 rounded-2xl bg-white border border-cream-200 shadow-2xs">
                             <div class="w-16 h-16 rounded-xl skeleton-shimmer border border-cream-200 overflow-hidden shrink-0 flex items-center justify-center">
                                 @if(!empty($item['thumbnail']))
-                                    <img src="{{ asset('storage/' . $item['thumbnail']) }}" alt="{{ $item['name'] }}" class="w-full h-full object-cover">
+                                    <img src="{{ \App\Support\MediaStorage::url($item['thumbnail']) }}" alt="{{ $item['name'] }}" class="w-full h-full object-cover">
                                 @else
                                     <span class="text-xs font-extrabold text-[#3D220F]">
                                         {{ ($item['weight_gram'] / 1000) }} Kg
