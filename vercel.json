@@ -19,6 +19,10 @@
       "dest": "/images/$1"
     },
     {
+      "src": "/storage/(.*)",
+      "dest": "/storage-assets/$1"
+    },
+    {
       "src": "/css/app.css",
       "dest": "/css/app.css"
     },
