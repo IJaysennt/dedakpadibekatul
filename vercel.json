@@ -27,6 +27,18 @@
       "dest": "/css/app.css"
     },
     {
+      "src": "/css/filament/(.*)",
+      "dest": "/css/filament/$1"
+    },
+    {
+      "src": "/js/filament/(.*)",
+      "dest": "/js/filament/$1"
+    },
+    {
+      "src": "/fonts/filament/(.*)",
+      "dest": "/fonts/filament/$1"
+    },
+    {
       "src": "/js/(app\\.js|lenis\\.min\\.js|gsap\\.min\\.js|ScrollTrigger\\.min\\.js)",
       "dest": "/js/$1"
     },
