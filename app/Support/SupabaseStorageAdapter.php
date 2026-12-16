@@ -36,7 +36,7 @@ class SupabaseStorageAdapter implements FilesystemAdapter
     public function fileExists(string $path): bool
     {
         $clean = $this->cleanPath($path);
-        $response = $this->client()->get("{$this->baseUrl}/object/info/authenticated/{$this->bucket}/{$clean}");
+        $response = $this->client()->head("{$this->baseUrl}/object/{$this->bucket}/{$clean}");
 
         return $response->successful();
     }
@@ -57,6 +57,12 @@ class SupabaseStorageAdapter implements FilesystemAdapter
             ->post("{$this->baseUrl}/object/{$this->bucket}/{$clean}");
 
         if ($response->failed()) {
+            \Illuminate\Support\Facades\Log::error('Supabase Storage write failed', [
+                'path' => $clean,
+                'status' => $response->status(),
+                'body' => $response->body(),
+            ]);
+
             throw UnableToWriteFile::atLocation($path, $response->body());
         }
     }
@@ -74,7 +80,7 @@ class SupabaseStorageAdapter implements FilesystemAdapter
     public function read(string $path): string
     {
         $clean = $this->cleanPath($path);
-        $response = $this->client()->get("{$this->baseUrl}/object/authenticated/{$this->bucket}/{$clean}");
+        $response = $this->client()->get("{$this->baseUrl}/object/{$this->bucket}/{$clean}");
 
         if ($response->failed()) {
             throw UnableToReadFile::fromLocation($path, $response->body());
@@ -200,26 +206,33 @@ class SupabaseStorageAdapter implements FilesystemAdapter
     private function fetchMetadata(string $path): FileAttributes
     {
         $clean = $this->cleanPath($path);
-        $response = $this->client()->get("{$this->baseUrl}/object/info/authenticated/{$this->bucket}/{$clean}");
+        $response = $this->client()->head("{$this->baseUrl}/object/{$this->bucket}/{$clean}");
 
         if ($response->failed()) {
-            throw UnableToRetrieveMetadata::create($path, 'metadata', $response->body());
+            throw UnableToRetrieveMetadata::create($path, 'metadata', (string) $response->status());
         }
 
-        $data = $response->json() ?? [];
-        $size = isset($data['size']) ? (int) $data['size'] : null;
-        $mimeType = $data['contentType'] ?? ($data['metadata']['mimetype'] ?? null);
-        $lastModified = isset($data['lastModified']) ? (strtotime($data['lastModified']) ?: null) : null;
+        $contentLength = $response->header('content-length');
+        $size = is_numeric($contentLength) ? (int) $contentLength : null;
+        $mimeType = $response->header('content-type') ?: null;
+        $lastModifiedHeader = $response->header('last-modified');
+        $lastModified = $lastModifiedHeader ? (strtotime($lastModifiedHeader) ?: null) : null;
 
         return new FileAttributes($clean, $size, Visibility::PUBLIC, $lastModified, $mimeType);
     }
 
     private function client(): PendingRequest
     {
-        return Http::timeout(20)->withHeaders([
-            'Authorization' => 'Bearer ' . $this->key,
+        $headers = [
             'apikey' => $this->key,
-        ]);
+        ];
+
+        // Legacy service_role JWTs (eyJ...) require Bearer auth; new sb_secret_ keys only use apikey.
+        if (str_starts_with($this->key, 'eyJ')) {
+            $headers['Authorization'] = 'Bearer ' . $this->key;
+        }
+
+        return Http::timeout(20)->withHeaders($headers);
     }
 
     private function cleanPath(string $path): string
