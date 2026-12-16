@@ -38,8 +38,8 @@ class MediaStorage
             return asset('storage/' . $cleanPath);
         }
 
-        if (self::uploadDisk() === 's3') {
-            return Storage::disk('s3')->url($cleanPath);
+        if (self::uploadDisk() === 'supabase') {
+            return Storage::disk('supabase')->url($cleanPath);
         }
 
         return asset('storage/' . $cleanPath);

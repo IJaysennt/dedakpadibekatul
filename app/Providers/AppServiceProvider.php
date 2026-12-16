@@ -2,10 +2,14 @@
 
 namespace App\Providers;
 
+use App\Support\SupabaseStorageAdapter;
+use Illuminate\Filesystem\FilesystemAdapter;
 use Illuminate\Foundation\Http\Events\RequestHandled;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
+use League\Flysystem\Filesystem;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -22,10 +26,24 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        if (config('filesystems.upload_disk') === 's3' && ! env('LIVEWIRE_TEMPORARY_FILE_UPLOAD_DISK')) {
+        Storage::extend('supabase', function ($app, array $config) {
+            $adapter = new SupabaseStorageAdapter(
+                (string) ($config['url'] ?? ''),
+                (string) ($config['key'] ?? ''),
+                (string) ($config['bucket'] ?? 'uploads'),
+            );
+
+            return new FilesystemAdapter(
+                new Filesystem($adapter, $config),
+                $adapter,
+                $config,
+            );
+        });
+
+        if (config('filesystems.upload_disk') === 'supabase' && ! env('LIVEWIRE_TEMPORARY_FILE_UPLOAD_DISK')) {
             config([
-                'livewire.temporary_file_upload.disk' => 's3',
-                'filament.default_filesystem_disk' => 's3',
+                'livewire.temporary_file_upload.disk' => 'supabase',
+                'filament.default_filesystem_disk' => 'supabase',
             ]);
         }
 

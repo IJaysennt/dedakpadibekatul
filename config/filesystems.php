@@ -15,7 +15,7 @@ return [
 
     'default' => env('FILESYSTEM_DISK', 'local'),
 
-    'upload_disk' => env('UPLOAD_DISK', env('AWS_BUCKET') ? 's3' : 'public'),
+    'upload_disk' => env('UPLOAD_DISK', env('SUPABASE_SERVICE_ROLE_KEY') ? 'supabase' : 'public'),
 
     /*
     |--------------------------------------------------------------------------
@@ -45,6 +45,15 @@ return [
             'root' => env('VERCEL') ? public_path('storage-assets') : storage_path('app/public'),
             'url' => rtrim((string) env('APP_URL', ''), '/').'/storage',
             'visibility' => 'public',
+            'throw' => false,
+            'report' => false,
+        ],
+
+        'supabase' => [
+            'driver' => 'supabase',
+            'url' => env('SUPABASE_URL', 'https://anbudmksibtchuucmmxm.supabase.co'),
+            'key' => env('SUPABASE_SERVICE_ROLE_KEY'),
+            'bucket' => env('SUPABASE_STORAGE_BUCKET', 'uploads'),
             'throw' => false,
             'report' => false,
         ],
