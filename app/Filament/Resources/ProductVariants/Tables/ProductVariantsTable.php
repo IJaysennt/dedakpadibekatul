@@ -24,6 +24,7 @@ class ProductVariantsTable
             ->columns([
                 ImageColumn::make('thumbnail')
                     ->disk(fn (?string $state) => MediaStorage::disk($state))
+                    ->checkFileExistence(false)
                     ->label('Foto'),
 
                 TextColumn::make('name')
