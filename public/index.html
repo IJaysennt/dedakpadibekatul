@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <meta name="description" content="Dedak padi bekatul murni berkualitas untuk pakan ayam, itik, ikan, dan ternak. Tersedia kemasan 5–20 kg dengan pengantaran lokal dan pasokan B2B.">
+    <title>Dedak Padi Bekatul — Pakan Ternak Alami Bernutrisi Tinggi</title>
+    <link rel="canonical" href="http://dedakpadinusareach.test/livewire-fe98c2c3/update">
+    <link rel="icon" type="image/webp" href="http://dedakpadinusareach.test/images/logo-web-80.webp">
+                        <link rel="preload"
+                  as="image"
+                  href="http://dedakpadinusareach.test/images/hero-dedak-padi-640.avif"
+                  type="image/avif"
+                  media="(max-width: 640px)"
+                  fetchpriority="high">
+            <link rel="preload"
+                  as="image"
+                  href="http://dedakpadinusareach.test/images/hero-dedak-padi-1280.avif"
+                  type="image/avif"
+                  media="(min-width: 641px)"
+                  fetchpriority="high">
+                <link rel="stylesheet" href="http://dedakpadinusareach.test/css/app.css">
+    <noscript><link rel="stylesheet" href="http://dedakpadinusareach.test/css/app.css"></noscript>
+
+    <!-- Animasi Kustom -->
+    <style>
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .skeleton-shimmer {
+            background: linear-gradient(90deg, #F3E6D4 25%, #FDFBF7 50%, #F3E6D4 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.6s infinite linear;
+        }
+
+        .btn-press {
+            transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                        background-color 240ms ease,
+                        box-shadow 240ms ease;
+        }
+        .btn-press:active {
+            transform: scale(0.95);
+        }
+
+        .card-hover {
+            transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 250ms ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 25px -5px rgba(20, 10, 4, 0.35),
+                        0 8px 10px -6px rgba(20, 10, 4, 0.25);
+        }
+
+
+        /* =====================================================================
+           FLOATING PILL NAVBAR: TRANSISI LAMBAT & BERTAHAP
+           ===================================================================== */
+        .nav-pill-shell {
+            will-change: padding, gap, background-color, box-shadow;
+            transition:
+                padding 680ms cubic-bezier(0.16, 1, 0.3, 1),
+                gap 680ms cubic-bezier(0.16, 1, 0.3, 1),
+                background-color 600ms cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 600ms cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 600ms ease;
+        }
+
+        .nav-logo-trigger {
+            transition:
+                gap 680ms cubic-bezier(0.16, 1, 0.3, 1),
+                padding 680ms cubic-bezier(0.16, 1, 0.3, 1),
+                transform 450ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .nav-logo-circle {
+            transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .nav-collapsible {
+            display: inline-flex;
+            align-items: center;
+            overflow: visible;
+            white-space: nowrap;
+            max-width: 880px;
+            opacity: 1;
+            transform: translateX(0px) scale(1);
+            will-change: max-width, opacity, transform;
+            transition:
+                max-width 720ms cubic-bezier(0.16, 1, 0.3, 1) 40ms,
+                opacity 420ms cubic-bezier(0.16, 1, 0.3, 1) 240ms,
+                transform 560ms cubic-bezier(0.16, 1, 0.3, 1) 140ms;
+        }
+
+        .nav-brand-text {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            overflow: hidden;
+            white-space: nowrap;
+            max-width: 150px;
+            opacity: 1;
+            transform: translateX(0px);
+            will-change: max-width, opacity, transform;
+            transition:
+                max-width 680ms cubic-bezier(0.16, 1, 0.3, 1) 40ms,
+                opacity 380ms cubic-bezier(0.16, 1, 0.3, 1) 200ms,
+                transform 520ms cubic-bezier(0.16, 1, 0.3, 1) 120ms;
+        }
+
+        #floatingNavbar.is-collapsed .nav-pill-shell {
+            padding: 0.4rem;
+            gap: 0px;
+            background-color: rgba(34, 18, 7, 0.94);
+            box-shadow: 0 18px 38px -6px rgba(10, 5, 2, 0.78);
+            transition:
+                padding 700ms cubic-bezier(0.16, 1, 0.3, 1) 140ms,
+                gap 700ms cubic-bezier(0.16, 1, 0.3, 1) 140ms,
+                background-color 600ms ease,
+                box-shadow 600ms ease;
+        }
+
+        #floatingNavbar.is-collapsed .nav-logo-trigger {
+            gap: 0px;
+            padding-right: 0px;
+            transition:
+                gap 700ms cubic-bezier(0.16, 1, 0.3, 1) 140ms,
+                padding 700ms cubic-bezier(0.16, 1, 0.3, 1) 140ms;
+        }
+
+        #floatingNavbar.is-collapsed .nav-logo-circle {
+            transform: scale(1.04);
+        }
+
+        #floatingNavbar.is-collapsed .nav-brand-text {
+            max-width: 0px;
+            opacity: 0;
+            transform: translateX(-8px);
+            pointer-events: none;
+            transition:
+                opacity 260ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,
+                transform 360ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,
+                max-width 680ms cubic-bezier(0.16, 1, 0.3, 1) 120ms;
+        }
+
+        #floatingNavbar.is-collapsed .nav-collapsible {
+            max-width: 0px;
+            opacity: 0;
+            transform: translateX(-10px) scale(0.97);
+            pointer-events: none;
+            overflow: hidden;
+            transition:
+                opacity 260ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,
+                transform 380ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,
+                max-width 700ms cubic-bezier(0.16, 1, 0.3, 1) 120ms;
+        }
+
+        /* =====================================================================
+           LENIS SMOOTH SCROLL
+           ===================================================================== */
+        html.lenis,
+        html.lenis body {
+            height: auto;
+        }
+
+        .lenis:not(.lenis-autoToggle).lenis-stopped {
+            overflow: clip;
+        }
+
+        .lenis [data-lenis-prevent],
+        .lenis [data-lenis-prevent-wheel],
+        .lenis [data-lenis-prevent-touch],
+        .lenis [data-lenis-prevent-vertical],
+        .lenis [data-lenis-prevent-horizontal] {
+            overscroll-behavior: contain;
+        }
+
+        .lenis.lenis-smooth iframe {
+            pointer-events: none;
+        }
+
+        .lenis.lenis-autoToggle {
+            transition-property: overflow;
+            transition-duration: 1ms;
+            transition-behavior: allow-discrete;
+        }
+
+        /* =====================================================================
+           GSAP + SCROLLTRIGGER REVEAL
+           ===================================================================== */
+        .reveal-word-mask {
+            display: inline-block;
+            overflow: hidden;
+            vertical-align: top;
+            padding-bottom: 0.14em;
+            margin-bottom: -0.14em;
+        }
+
+        .reveal-word {
+            display: inline-block;
+            transform-origin: 0% 100%;
+        }
+
+        .is-revealing {
+            transition: none !important;
+            will-change: transform, opacity;
+        }
+    </style>
+</head>
+<body data-home-url="http://dedakpadinusareach.test"
+      class="bg-[#3D220F] text-cream-100 font-sans antialiased selection:bg-cream-200 selection:text-[#3D220F] flex flex-col min-h-screen">
+
+    
+    <!-- FLOATING PILL NAVBAR (Multi-Page Navigation + IDR/USD + ID/EN) -->
+    <header id="floatingNavbar" class="fixed top-3 sm:top-5 inset-x-0 z-40 px-3 sm:px-6 pointer-events-none">
+        <div class="max-w-max mx-auto pointer-events-auto">
+            <div class="nav-pill-shell flex items-center gap-2 sm:gap-2.5 px-3 sm:px-4 py-2 rounded-full bg-[#291609]/95 backdrop-blur-sm border border-cream-200/20 shadow-2xl">
+
+                <!-- Tombol Logo -->
+                <button type="button"
+                        id="navLogoBtn"
+                        onclick="handleLogoClick()"
+                        title="Klik untuk membuka/menutup menu navigasi"
+                        aria-label="Toggle Navigation"
+                        class="nav-logo-trigger relative flex items-center gap-2.5 pr-1 group shrink-0 cursor-pointer focus:outline-none btn-press">
+                    <div class="nav-logo-circle relative w-10 h-10 rounded-full shrink-0 ring-2 ring-transparent group-hover:ring-amber-300/60">
+                        <div class="w-full h-full rounded-full overflow-hidden">
+                            <img src="http://dedakpadinusareach.test/images/logo-web.jpeg"
+                                 alt="Logo Dedak Padi Bekatul"
+                                 class="w-full h-full object-cover scale-110">
+                        </div>
+
+                                                    <span id="collapsedCartDot"
+                                  class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-amber-400 text-[#3D220F] ring-2 ring-[#291609] text-[10px] font-extrabold items-center justify-center shadow-sm">
+                                1
+                            </span>
+                                            </div>
+
+                    <div class="nav-brand-text text-left uppercase">
+                        <span class="block font-extrabold text-xs sm:text-[13px] tracking-wide text-cream-50 leading-none">
+                            DEDAK PADI
+                        </span>
+                        <span class="block font-extrabold text-[10px] sm:text-[11px] tracking-widest text-amber-300 mt-1 leading-none">
+                            BEKATUL
+                        </span>
+                    </div>
+                </button>
+
+                <!-- Bagian Menu, Mata Uang, Bahasa & Tombol Keranjang -->
+                <div class="nav-collapsible gap-1.5 sm:gap-2 pr-2">
+                    <span class="hidden lg:block w-px h-5 bg-cream-200/15 mx-0.5 shrink-0"></span>
+
+                    <!-- Menu Navigasi Desktop -->
+                    <nav class="hidden lg:flex items-center gap-1 text-xs font-semibold text-cream-200">
+                        <a href="http://dedakpadinusareach.test"
+                           class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full transition hover:bg-cream-100/10 hover:text-white">
+                            <span>Beranda</span>
+                        </a>
+                        <a href="http://dedakpadinusareach.test/katalog"
+                           class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full transition hover:bg-cream-100/10 hover:text-white">
+                            <span>Katalog</span>
+                        </a>
+                        <a href="http://dedakpadinusareach.test/spesifikasi"
+                           class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full transition hover:bg-cream-100/10 hover:text-white">
+                            <span>Spesifikasi &amp; B2B</span>
+                        </a>
+                        <a href="http://dedakpadinusareach.test/check-order"
+                           class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full transition hover:bg-cream-100/10 hover:text-white">
+                            <span>Cek Pesanan</span>
+                        </a>
+                    </nav>
+
+                    <span class="hidden sm:block w-px h-5 bg-cream-200/15 mx-0.5 shrink-0"></span>
+
+                    <!-- Pengubah Mata Uang IDR / USD -->
+                    <div class="hidden sm:inline-flex items-center rounded-full bg-[#3D220F] p-0.5 border border-cream-200/20 text-[11px] font-bold shrink-0">
+                        <a href="http://dedakpadinusareach.test/currency/IDR"
+                           class="px-2 py-1 rounded-full btn-press bg-cream-100 text-[#3D220F] shadow-xs">
+                            IDR
+                        </a>
+                        <a href="http://dedakpadinusareach.test/currency/USD"
+                           class="px-2 py-1 rounded-full btn-press text-cream-200 hover:text-white">
+                            USD
+                        </a>
+                    </div>
+
+                    <!-- Pengubah Bahasa ID / EN -->
+                    <div class="hidden sm:inline-flex items-center rounded-full bg-[#3D220F] p-0.5 border border-cream-200/20 text-[11px] font-bold shrink-0">
+                        <a href="http://dedakpadinusareach.test/locale/id"
+                           class="px-2 py-1 rounded-full btn-press bg-amber-300 text-[#3D220F] shadow-xs">
+                            ID
+                        </a>
+                        <a href="http://dedakpadinusareach.test/locale/en"
+                           class="px-2 py-1 rounded-full btn-press text-cream-200 hover:text-white">
+                            EN
+                        </a>
+                    </div>
+
+                    <!-- Tombol Buka Laci Keranjang -->
+                    <button type="button"
+                            onclick="toggleCartDrawer(true)"
+                            aria-label="Keranjang"
+                            title="Keranjang"
+                            class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-cream-200/10 hover:bg-cream-200/20 text-cream-50 transition btn-press shrink-0">
+                        <!-- Ikon Keranjang -->
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+
+                        <!-- Badge Angka Overlapping (Pojok Kanan Atas) -->
+                        <span class="absolute -top-1.5 -right-2 min-w-[22px] h-5 px-1.5 rounded-full bg-cream-50 text-[#3D220F] ring-2 ring-[#291609] text-[11px] font-extrabold leading-none inline-flex items-center justify-center shadow-sm">
+                            1
+                        </span>
+                    </button>
+
+                    <!-- Tombol Hamburger Menu (Khusus Layar Mobile / Tablet) -->
+                    <button type="button"
+                            onclick="toggleMobileMenu()"
+                            aria-label="Menu Navigasi"
+                            class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-cream-200/20 bg-[#4E2C14] text-cream-50 hover:bg-[#5E3619] shrink-0 btn-press">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dropdown Menu Navigasi Mobile -->
+            <div id="mobileMenu" class="hidden lg:hidden mt-2 p-3 rounded-3xl bg-[#291609]/95 backdrop-blur-xl border border-cream-200/20 shadow-2xl space-y-1 text-xs font-semibold text-cream-100">
+                <a href="http://dedakpadinusareach.test" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl hover:bg-[#4E2C14] btn-press">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+                    <span>Beranda</span>
+                </a>
+                <a href="http://dedakpadinusareach.test/katalog" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl hover:bg-[#4E2C14] btn-press">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+                    <span>Katalog</span>
+                </a>
+                <a href="http://dedakpadinusareach.test/spesifikasi" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl hover:bg-[#4E2C14] btn-press">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+                    <span>Spesifikasi &amp; Pasokan B2B</span>
+                </a>
+                <a href="http://dedakpadinusareach.test/check-order" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl hover:bg-[#4E2C14] btn-press">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+                    <span>Cek Status Pesanan</span>
+                </a>
+
+                <div class="pt-2 mt-2 border-t border-cream-200/15 flex flex-wrap items-center justify-between gap-2 px-3.5">
+                    <div class="flex items-center gap-2">
+                        <span class="text-[11px] text-cream-300">Mata Uang:</span>
+                        <div class="inline-flex items-center rounded-full bg-[#3D220F] p-0.5 border border-cream-200/20 text-[11px] font-bold">
+                            <a href="http://dedakpadinusareach.test/currency/IDR" class="px-2.5 py-0.5 rounded-full bg-cream-100 text-[#3D220F]">IDR</a>
+                            <a href="http://dedakpadinusareach.test/currency/USD" class="px-2.5 py-0.5 rounded-full text-cream-200">USD</a>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <span class="text-[11px] text-cream-300">Bahasa:</span>
+                        <div class="inline-flex items-center rounded-full bg-[#3D220F] p-0.5 border border-cream-200/20 text-[11px] font-bold">
+                            <a href="http://dedakpadinusareach.test/locale/id" class="px-2.5 py-0.5 rounded-full bg-amber-300 text-[#3D220F]">ID</a>
+                            <a href="http://dedakpadinusareach.test/locale/en" class="px-2.5 py-0.5 rounded-full text-cream-200">EN</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Notifikasi Alert -->
+    
+    <!-- Konten Utama Halaman -->
+    <main class="flex-1 pt-20 sm:pt-24">
+            
+    
+    <!-- 1. HERO SECTION -->
+    <section class="relative min-h-screen flex items-center overflow-hidden bg-[#3D220F] border-b border-cream-200/15">
+        <div class="absolute inset-0 z-0">
+            <picture class="block w-full h-full">
+                                    <source type="image/avif"
+                            srcset="http://dedakpadinusareach.test/images/hero-dedak-padi-640.avif 640w, http://dedakpadinusareach.test/images/hero-dedak-padi-1280.avif 1280w"
+                            sizes="100vw">
+                                <img src="http://dedakpadinusareach.test/images/hero-dedak-padi-1280.webp"
+                                              srcset="http://dedakpadinusareach.test/images/hero-dedak-padi-640.webp 640w, http://dedakpadinusareach.test/images/hero-dedak-padi-1280.webp 1280w"
+                         sizes="100vw"
+                                          alt="Dedak Padi Bekatul NusaReach"
+                     fetchpriority="high"
+                     decoding="async"
+                     width="1280"
+                     height="720"
+                     class="w-full h-full object-cover object-right lg:object-center opacity-90">
+            </picture>
+            <div class="absolute inset-0 bg-gradient-to-r from-[#3D220F]/90 via-[#3D220F]/65 to-[#3D220F]/15"></div>
+        </div>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-12 sm:pt-28 sm:pb-16">
+            <div class="max-w-2xl space-y-6 text-left">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#291609]/80 border border-cream-200/25 text-cream-100 text-xs font-bold tracking-wide uppercase backdrop-blur-xs">
+                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span>Komoditas Pertanian Barito Kuala • Kalimantan Selatan</span>
+                </div>
+
+                <h1 data-reveal-words="load" class="text-3xl sm:text-5xl lg:text-[52px] font-extrabold text-cream-50 tracking-tight leading-[1.12] drop-shadow-sm">
+                    Menghubungkan Komoditas Lokal dengan Peluang Pasar Global
+                </h1>
+
+                <p class="text-sm sm:text-base lg:text-lg text-cream-50/95 leading-relaxed max-w-xl drop-shadow-xs">
+                    Dedak padi bekatul murni hasil samping penggilingan padi berkualitas pilihan untuk peternak unggas, ikan, dan industri pakan.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+                    <a href="http://dedakpadinusareach.test/katalog"
+                       class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-cream-100 hover:bg-white text-[#3D220F] text-sm font-extrabold shadow-lg btn-press">
+                        <span>Lihat Katalog &amp; Harga (5–20 Kg)</span>
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                        </svg>
+                    </a>
+
+                    <a href="http://dedakpadinusareach.test/spesifikasi"
+                       class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#3D220F]/70 hover:bg-[#4E2C14] border border-cream-200/40 text-cream-50 text-sm font-bold backdrop-blur-xs btn-press">
+                        <span>Spesifikasi &amp; Pasokan B2B</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Bar 4 Poin Inti -->
+            <div data-reveal-stagger="load" class="mt-12 sm:mt-16 pt-8 border-t border-cream-200/20 grid grid-cols-2 lg:grid-cols-4 gap-6">
+                <div data-reveal-item class="flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-cream-100/10 border border-cream-200/25 text-amber-300 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm font-extrabold text-cream-50 leading-snug">Sumber Lokal</p>
+                        <p class="text-[11px] sm:text-xs text-cream-300 mt-0.5">Asli Barito Kuala, Kalsel</p>
+                    </div>
+                </div>
+
+                <div data-reveal-item class="flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-cream-100/10 border border-cream-200/25 text-amber-300 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm font-extrabold text-cream-50 leading-snug">Kapasitas 20 Ton</p>
+                        <p class="text-[11px] sm:text-xs text-cream-300 mt-0.5">Pasokan Rutin Bulanan</p>
+                    </div>
+                </div>
+
+                <div data-reveal-item class="flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-cream-100/10 border border-cream-200/25 text-amber-300 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm font-extrabold text-cream-50 leading-snug">Kemasan Berlapis</p>
+                        <p class="text-[11px] sm:text-xs text-cream-300 mt-0.5">Plastik &amp; Karung (5–20 Kg)</p>
+                    </div>
+                </div>
+
+                <div data-reveal-item class="flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-cream-100/10 border border-cream-200/25 text-amber-300 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" />
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm font-extrabold text-cream-50 leading-snug">Antar Banjarmasin</p>
+                        <p class="text-[11px] sm:text-xs text-cream-300 mt-0.5">Luar Kota via Shopee</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. DESKRIPSI PRODUK & BUKTI FISIK TEKSTUR (gambar-1.jpeg) -->
+    <section id="tentang" class="py-14 sm:py-20 border-b border-cream-200/15">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+                <div data-reveal-item class="lg:col-span-6 order-2 lg:order-1">
+                    <div class="relative rounded-3xl overflow-hidden border border-cream-200/25 shadow-2xl bg-[#291609] group card-hover">
+                        <div class="aspect-[4/3] overflow-hidden">
+                            <img src="http://dedakpadinusareach.test/images/gambar-1-640.webp"
+                                 srcset="http://dedakpadinusareach.test/images/gambar-1-320.webp 320w, http://dedakpadinusareach.test/images/gambar-1-640.webp 640w"
+                                 sizes="(min-width: 1024px) 50vw, 100vw"
+                                 alt="Serbuk Halus Coklat Muda • Bebas Campuran Sekam"
+                                 loading="lazy"
+                                 width="640"
+                                 height="480"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        </div>
+
+                        <div class="p-4 sm:p-5 bg-[#291609]/95 border-t border-cream-200/15 flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <span class="block text-[11px] font-bold uppercase tracking-wider text-amber-300">Tekstur Fisik Asli</span>
+                                <p class="text-xs sm:text-sm font-extrabold text-cream-50">Serbuk Halus Coklat Muda • Bebas Campuran Sekam</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-950 text-xs font-extrabold">
+                                Stok Ready
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 order-1 lg:order-2 space-y-5">
+                    <span class="inline-block text-xs font-bold uppercase tracking-wider text-amber-300">
+                        Tentang Produk &amp; NusaReach
+                    </span>
+
+                    <h2 data-reveal-words class="text-2xl sm:text-4xl font-extrabold text-cream-50 tracking-tight leading-tight">
+                        Pakan Alami Berkualitas Langsung dari Penggilingan Padi Lokal
+                    </h2>
+
+                    <div data-reveal-stagger class="space-y-5">
+                        <p data-reveal-item class="text-sm sm:text-base text-cream-200 leading-relaxed">
+                            <strong class="text-cream-50">NusaReach</strong> menghadirkan komoditas <strong class="text-cream-50">dedak padi bekatul</strong> murni yang diperoleh dari lapisan luar beras pada proses penggilingan padi di <strong class="text-cream-50">Barito Kuala, Kalimantan Selatan</strong>.
+                        </p>
+
+                        <p data-reveal-item class="text-sm sm:text-base text-cream-200 leading-relaxed">
+                            Setiap karung dikemas rapat menggunakan plastik dalam yang dilapisi karung pelindung dan disimpan di gudang kering untuk menjaga aroma segar serta kualitas pakan tetap optimal hingga 1 bulan masa simpan.
+                        </p>
+
+                        <div data-reveal-item class="pt-1">
+                            <p class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-2.5">Cocok Untuk Kebutuhan Pakan:</p>
+                            <div class="flex flex-wrap gap-2 text-xs font-bold">
+                                <span class="px-3.5 py-1.5 rounded-xl bg-cream-100 text-[#3D220F]">Unggas (Ayam &amp; Itik)</span>
+                                <span class="px-3.5 py-1.5 rounded-xl bg-[#291609] border border-cream-200/20 text-cream-100">Budidaya Ikan</span>
+                                <span class="px-3.5 py-1.5 rounded-xl bg-[#291609] border border-cream-200/20 text-cream-100">Sapi &amp; Kambing</span>
+                                <span class="px-3.5 py-1.5 rounded-xl bg-[#291609] border border-cream-200/20 text-cream-100">Industri Pakan</span>
+                            </div>
+                        </div>
+
+                        <div data-reveal-item class="pt-2">
+                            <a href="http://dedakpadinusareach.test/spesifikasi"
+                               class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-amber-300 hover:text-amber-200 underline underline-offset-4">
+                                <span>Cek Spesifikasi Teknis &amp; Kelengkapan Izin Usaha</span>
+                                <span>&rarr;</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. DOKUMENTASI PRODUK & PENGEMASAN -->
+    <section id="dokumentasi" class="py-14 sm:py-20 bg-[#2F190A] border-b border-cream-200/15">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div class="max-w-2xl">
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Dokumentasi Produk</span>
+                    <h2 data-reveal-words class="text-2xl sm:text-3xl font-extrabold text-cream-50 mt-1">Kualitas Fisik &amp; Standar Pengemasan</h2>
+                    <p class="text-sm text-cream-200 mt-1.5">Dokumentasi langsung tekstur bekatul murni, lapisan kemasan ganda, pilihan ukuran, hingga armada distribusi lapangan.</p>
+                </div>
+
+                <a href="http://dedakpadinusareach.test/katalog"
+                   class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#4E2C14] hover:bg-[#5E3619] border border-cream-200/20 text-cream-50 text-xs sm:text-sm font-bold self-start md:self-auto btn-press">
+                    <span>Pilih Ukuran Kemasan</span>
+                    <span>&rarr;</span>
+                </a>
+            </div>
+
+            
+            <div data-reveal-stagger class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                                    <div data-reveal-item class="group rounded-3xl bg-[#3D220F] border border-cream-200/20 overflow-hidden shadow-lg flex flex-col justify-between card-hover">
+                        <div class="relative aspect-[4/3] bg-[#261408] overflow-hidden">
+                            <img src="http://dedakpadinusareach.test/images/gambar-1-640.webp"
+                                 srcset="http://dedakpadinusareach.test/images/gambar-1-320.webp 320w, http://dedakpadinusareach.test/images/gambar-1-640.webp 640w"
+                                 sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                                 alt="Serbuk Halus Bekatul Padi Murni"
+                                 loading="lazy"
+                                 width="640"
+                                 height="480"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#291609]/90 border border-cream-200/20 text-amber-300 text-[11px] font-bold backdrop-blur-xs">
+                                Tekstur Produk
+                            </span>
+                        </div>
+
+                        <div class="p-5 space-y-1.5 flex-1">
+                            <h3 class="text-base font-extrabold text-cream-50 leading-snug">Serbuk Halus Bekatul Padi Murni</h3>
+                            <p class="text-xs text-cream-200 leading-relaxed">Berwarna coklat muda alami dengan butiran halus segar hasil lapisan luar beras.</p>
+                        </div>
+                    </div>
+                                    <div data-reveal-item class="group rounded-3xl bg-[#3D220F] border border-cream-200/20 overflow-hidden shadow-lg flex flex-col justify-between card-hover">
+                        <div class="relative aspect-[4/3] bg-[#261408] overflow-hidden">
+                            <img src="http://dedakpadinusareach.test/images/gambar-2-640.webp"
+                                 srcset="http://dedakpadinusareach.test/images/gambar-2-320.webp 320w, http://dedakpadinusareach.test/images/gambar-2-640.webp 640w"
+                                 sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                                 alt="Plastik Dalam &amp; Karung Pelindung"
+                                 loading="lazy"
+                                 width="640"
+                                 height="480"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#291609]/90 border border-cream-200/20 text-amber-300 text-[11px] font-bold backdrop-blur-xs">
+                                Kemasan Berlapis
+                            </span>
+                        </div>
+
+                        <div class="p-5 space-y-1.5 flex-1">
+                            <h3 class="text-base font-extrabold text-cream-50 leading-snug">Plastik Dalam &amp; Karung Pelindung</h3>
+                            <p class="text-xs text-cream-200 leading-relaxed">Melindungi dedak dari kelembapan udara selama penyimpanan di gudang maupun perjalanan.</p>
+                        </div>
+                    </div>
+                                    <div data-reveal-item class="group rounded-3xl bg-[#3D220F] border border-cream-200/20 overflow-hidden shadow-lg flex flex-col justify-between card-hover">
+                        <div class="relative aspect-[4/3] bg-[#261408] overflow-hidden">
+                            <img src="http://dedakpadinusareach.test/images/gambar-3-640.webp"
+                                 srcset="http://dedakpadinusareach.test/images/gambar-3-320.webp 320w, http://dedakpadinusareach.test/images/gambar-3-640.webp 640w"
+                                 sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                                 alt="Tersedia Kemasan 5 Kg – 20 Kg"
+                                 loading="lazy"
+                                 width="640"
+                                 height="480"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#291609]/90 border border-cream-200/20 text-amber-300 text-[11px] font-bold backdrop-blur-xs">
+                                Pilihan Ukuran
+                            </span>
+                        </div>
+
+                        <div class="p-5 space-y-1.5 flex-1">
+                            <h3 class="text-base font-extrabold text-cream-50 leading-snug">Tersedia Kemasan 5 Kg – 20 Kg</h3>
+                            <p class="text-xs text-cream-200 leading-relaxed">Fleksibel mulai dari kemasan plastik eceran 5 kg hingga karung besar 10–20 kg.</p>
+                        </div>
+                    </div>
+                                    <div data-reveal-item class="group rounded-3xl bg-[#3D220F] border border-cream-200/20 overflow-hidden shadow-lg flex flex-col justify-between card-hover">
+                        <div class="relative aspect-[4/3] bg-[#261408] overflow-hidden">
+                            <img src="http://dedakpadinusareach.test/images/gambar-4-640.webp"
+                                 srcset="http://dedakpadinusareach.test/images/gambar-4-320.webp 320w, http://dedakpadinusareach.test/images/gambar-4-640.webp 640w"
+                                 sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                                 alt="Penggilingan Lokal &amp; Pengantaran"
+                                 loading="lazy"
+                                 width="640"
+                                 height="480"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#291609]/90 border border-cream-200/20 text-amber-300 text-[11px] font-bold backdrop-blur-xs">
+                                Siap Distribusi
+                            </span>
+                        </div>
+
+                        <div class="p-5 space-y-1.5 flex-1">
+                            <h3 class="text-base font-extrabold text-cream-50 leading-snug">Penggilingan Lokal &amp; Pengantaran</h3>
+                            <p class="text-xs text-cream-200 leading-relaxed">Pasokan langsung dari penggilingan padi Barito Kuala siap antar ke area Banjarmasin.</p>
+                        </div>
+                    </div>
+                            </div>
+        </div>
+    </section>
+
+    <!-- 4. TESTIMONI PELANGGAN & BUKTI PEMAKAIAN DI KANDANG -->
+    <section id="testimoni" class="py-14 sm:py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <div class="text-center max-w-2xl mx-auto">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Testimoni Pelanggan</span>
+                <h2 data-reveal-words class="text-2xl sm:text-3xl font-extrabold text-cream-50 mt-1">Dipercaya Peternak &amp; Penghobi Unggas</h2>
+                <p class="text-sm text-cream-200 mt-1.5">Realisasi pemakaian dedak padi bekatul NusaReach di kandang peternak lokal dan pembeli luar kota.</p>
+            </div>
+
+            <div data-reveal-item class="rounded-3xl bg-[#291609] border border-cream-200/20 overflow-hidden shadow-xl grid grid-cols-1 lg:grid-cols-12 items-center">
+                <div class="lg:col-span-6 aspect-[16/10] lg:aspect-auto lg:h-full min-h-[260px] bg-[#221106] overflow-hidden">
+                    <img src="http://dedakpadinusareach.test/images/gambar-5-640.webp"
+                         srcset="http://dedakpadinusareach.test/images/gambar-5-320.webp 320w, http://dedakpadinusareach.test/images/gambar-5-640.webp 640w"
+                         sizes="(min-width: 1024px) 50vw, 100vw"
+                         alt="Disukai Ternak Unggas Karena Aroma Segar &amp; Tekstur Halus"
+                         loading="lazy"
+                         width="640"
+                         height="427"
+                         class="w-full h-full object-cover">
+                </div>
+                <div class="lg:col-span-6 p-6 sm:p-8 lg:p-10 space-y-4">
+                    <span class="inline-block px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/30 text-amber-300 text-xs font-extrabold">
+                        Dokumentasi Lapangan Peternak
+                    </span>
+                    <h3 data-reveal-words class="text-xl sm:text-2xl font-extrabold text-cream-50 leading-snug">
+                        Disukai Ternak Unggas Karena Aroma Segar &amp; Tekstur Halus
+                    </h3>
+                    <p class="text-xs sm:text-sm text-cream-200 leading-relaxed">
+                        Dedak padi bekatul yang baru digiling memiliki aroma alami yang meningkatkan nafsu makan ayam kampung, itik petelur, maupun campuran pakan ikan budidaya.
+                    </p>
+                </div>
+            </div>
+
+            
+            <div data-reveal-stagger class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                    <div data-reveal-item class="p-6 rounded-3xl bg-cream-50 border border-cream-300 shadow-lg flex flex-col justify-between space-y-4 card-hover">
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-1 text-amber-500 text-sm">
+                                                                    <span>★</span>
+                                                                    <span>★</span>
+                                                                    <span>★</span>
+                                                                    <span>★</span>
+                                                                    <span>★</span>
+                                                            </div>
+
+                            <p class="text-sm text-[#3D220F] leading-relaxed italic">
+                                "Bekatulnya halus dan baunya segar khas padi baru giling, bukan campuran sekam. Pengantaran ke kandang juga cepat."
+                            </p>
+                        </div>
+
+                        <div class="pt-3 border-t border-cream-200">
+                            <p class="text-sm font-extrabold text-[#3D220F]">H. Rahman</p>
+                                                            <p class="text-xs text-brand-700">Peternak Itik · Banjarmasin Utara</p>
+                                                    </div>
+                    </div>
+                                    <div data-reveal-item class="p-6 rounded-3xl bg-cream-50 border border-cream-300 shadow-lg flex flex-col justify-between space-y-4 card-hover">
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-1 text-amber-500 text-sm">
+                                                                    <span>★</span>
+                                                                    <span>★</span>
+                                                                    <span>★</span>
+                                                                    <span>★</span>
+                                                                    <span>★</span>
+                                                            </div>
+
+                            <p class="text-sm text-[#3D220F] leading-relaxed italic">
+                                "Semenjak pakai dedak bekatul dari Nusareach, ayam lebih lahap makan dan bobotnya cepat naik. Kemasan 20 kg-nya sangat hemat."
+                            </p>
+                        </div>
+
+                        <div class="pt-3 border-t border-cream-200">
+                            <p class="text-sm font-extrabold text-[#3D220F]">Siti Aminah</p>
+                                                            <p class="text-xs text-brand-700">Peternak Ayam Kampung · Banjarmasin Selatan</p>
+                                                    </div>
+                    </div>
+                                    <div data-reveal-item class="p-6 rounded-3xl bg-cream-50 border border-cream-300 shadow-lg flex flex-col justify-between space-y-4 card-hover">
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-1 text-amber-500 text-sm">
+                                                                    <span>★</span>
+                                                                    <span>★</span>
+                                                                    <span>★</span>
+                                                                    <span>★</span>
+                                                                    <span>★</span>
+                                                            </div>
+
+                            <p class="text-sm text-[#3D220F] leading-relaxed italic">
+                                "Pesan lewat tautan Shopee dari katalog web sangat praktis, kemasan aman sampai tujuan dan kualitas bekatulnya bersih."
+                            </p>
+                        </div>
+
+                        <div class="pt-3 border-t border-cream-200">
+                            <p class="text-sm font-extrabold text-[#3D220F]">Ahmad Fauzi</p>
+                                                            <p class="text-xs text-brand-700">Pembeli Luar Kota · Banjarbaru</p>
+                                                    </div>
+                    </div>
+                            </div>
+
+            <!-- CTA Penutup -->
+            <div data-reveal-item class="p-6 sm:p-10 rounded-3xl bg-[#291609] border border-cream-200/20 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+                <div class="space-y-1.5 text-center md:text-left">
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Siap Memesan Pakan Ternak?</span>
+                    <h3 data-reveal-words class="text-xl sm:text-2xl font-extrabold text-cream-50">Pilih Varian Kemasan 5 Kg hingga 20 Kg Sekarang</h3>
+                    <p class="text-xs sm:text-sm text-cream-200">
+                        Tersedia pengantaran langsung area Banjarmasin maupun pemesanan via Shopee untuk luar daerah.
+                    </p>
+                </div>
+
+                <a href="http://dedakpadinusareach.test/katalog"
+                   class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-cream-100 hover:bg-white text-[#3D220F] text-sm font-extrabold shadow-lg shrink-0 btn-press">
+                    <span>Buka Katalog Kemasan</span>
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <!-- Laci Keranjang Belanja -->
+    <div id="cartDrawer" data-lenis-prevent class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-black/65 backdrop-blur-xs transition-opacity"></div>
+
+        <div class="fixed inset-y-0 right-0 max-w-full flex pl-10">
+            <div class="w-screen max-w-md bg-cream-50 text-[#3D220F] shadow-2xl border-l border-cream-300 flex flex-col justify-between">
+                <div class="px-5 py-4 bg-cream-100 border-b border-cream-300 flex items-center justify-between">
+                    <div>
+                        <h2 class="text-base font-extrabold text-[#3D220F]">Keranjang Belanja</h2>
+                        <p class="text-xs text-brand-700">Pengantaran langsung khusus area Banjarmasin</p>
+                    </div>
+                    <button type="button" onclick="toggleCartDrawer(false)" class="p-2 rounded-lg text-[#3D220F] hover:bg-cream-200 btn-press">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="flex-1 overflow-y-auto p-5 space-y-4">
+                                            <div class="flex gap-3.5 p-3 rounded-2xl bg-white border border-cream-200 shadow-2xs">
+                            <div class="w-16 h-16 rounded-xl skeleton-shimmer border border-cream-200 overflow-hidden shrink-0 flex items-center justify-center">
+                                                                    <img src="http://dedakpadinusareach.test/storage/products/29eWTFDxETEoJDppJx7J5ckq2kDW3duxBtWXxb1o.webp" alt="Bekatul Padi Murni 2 Kg" class="w-full h-full object-cover">
+                                                            </div>
+
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-start justify-between gap-2">
+                                    <h3 class="text-sm font-bold text-[#3D220F] truncate">Bekatul Padi Murni 2 Kg</h3>
+                                    <form action="http://dedakpadinusareach.test/cart/remove/2" method="POST">
+                                        <input type="hidden" name="_token" value="epTYMJXC5iJO3HGHQ90uaRdDUMJdf9MYWLgqgNDo" autocomplete="off">                                        <input type="hidden" name="_method" value="DELETE">                                        <button type="submit" class="text-xs text-red-600 hover:text-red-800 font-semibold btn-press">Hapus</button>
+                                    </form>
+                                </div>
+
+                                <p class="text-xs text-brand-700 mt-0.5">
+                                    Rp 20.000 / kemasan
+                                </p>
+
+                                <div class="flex items-center justify-between mt-3">
+                                    <div class="inline-flex items-center border border-cream-300 rounded-lg bg-cream-50">
+                                        <form action="http://dedakpadinusareach.test/cart/update/2" method="POST">
+                                            <input type="hidden" name="_token" value="epTYMJXC5iJO3HGHQ90uaRdDUMJdf9MYWLgqgNDo" autocomplete="off">                                            <input type="hidden" name="_method" value="PATCH">                                            <input type="hidden" name="quantity" value="0">
+                                            <button type="submit" class="px-2.5 py-1 text-xs font-bold text-[#3D220F] hover:bg-cream-200 rounded-l-lg btn-press">&minus;</button>
+                                        </form>
+                                        <span class="px-3 py-1 text-xs font-bold text-[#3D220F]">1</span>
+                                        <form action="http://dedakpadinusareach.test/cart/update/2" method="POST">
+                                            <input type="hidden" name="_token" value="epTYMJXC5iJO3HGHQ90uaRdDUMJdf9MYWLgqgNDo" autocomplete="off">                                            <input type="hidden" name="_method" value="PATCH">                                            <input type="hidden" name="quantity" value="2">
+                                            <button type="submit" class="px-2.5 py-1 text-xs font-bold text-[#3D220F] hover:bg-cream-200 rounded-r-lg btn-press">&plus;</button>
+                                        </form>
+                                    </div>
+
+                                    <span class="text-sm font-extrabold text-[#3D220F]">
+                                        Rp 20.000
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                                    </div>
+
+                                    <div class="p-5 bg-cream-100 border-t border-cream-300 space-y-3">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-brand-700 font-semibold">Total Sementara (IDR)</span>
+                            <span class="text-lg font-extrabold text-[#3D220F]">Rp 20.000</span>
+                        </div>
+
+                        <a href="http://dedakpadinusareach.test/checkout"
+                           class="block w-full text-center py-3 px-4 rounded-xl bg-[#3D220F] hover:bg-brand-700 text-cream-50 text-sm font-bold shadow-sm btn-press">
+                            Checkout Antar ke Banjarmasin
+                        </a>
+
+                                                    <a href="https://shopee.co.id" target="_blank" rel="noopener"
+                               class="block w-full text-center py-2.5 px-4 rounded-xl bg-orange-100/80 hover:bg-orange-100 border border-orange-300 text-orange-800 text-xs font-bold btn-press">
+                                Luar Banjarmasin? Pesan via Shopee →
+                            </a>
+                                            </div>
+                            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER (Dengan Stagger Reveal) -->
+    <footer class="bg-[#291609] border-t border-cream-200/15 mt-16 text-cream-200 overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="footer-reveal-item space-y-2.5">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl overflow-hidden shrink-0">
+                        <img src="http://dedakpadinusareach.test/images/logo-web.jpeg"
+                             alt="Logo Dedak Padi Bekatul"
+                             class="w-full h-full object-cover scale-110">
+                    </div>
+                    <h3 class="text-base font-extrabold text-cream-50 uppercase">Dedak Padi Bekatul</h3>
+                </div>
+                <p class="text-xs font-bold text-amber-300">Menghubungkan Komoditas Lokal dengan Peluang Pasar Global</p>
+                <p class="text-sm text-cream-200 leading-relaxed">
+                    Distributor komoditas pertanian dedak padi bekatul dari Barito Kuala, Kalimantan Selatan. Melayani pengantaran langsung area Banjarmasin serta pengiriman luar kota melalui Shopee.
+                </p>
+            </div>
+
+            <div class="footer-reveal-item space-y-2">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-amber-300">Navigasi Halaman</h4>
+                <ul class="space-y-1.5 text-sm">
+                    <li><a href="http://dedakpadinusareach.test" class="hover:text-white transition">Beranda</a></li>
+                    <li><a href="http://dedakpadinusareach.test/katalog" class="hover:text-white transition">Katalog</a></li>
+                    <li><a href="http://dedakpadinusareach.test/spesifikasi" class="hover:text-white transition">Spesifikasi Teknis &amp; B2B</a></li>
+                    <li><a href="http://dedakpadinusareach.test/check-order" class="hover:text-white transition">Cek Status Pesanan</a></li>
+                    <li><a href="https://shopee.co.id" target="_blank" rel="noopener" class="hover:text-white transition">Toko Shopee Resmi</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-reveal-item space-y-2">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-amber-300">Informasi Kontak &amp; Operasional</h4>
+                <ul class="space-y-1.5 text-sm text-cream-200">
+                    <li><strong class="text-cream-50">Lokasi Usaha:</strong> Barito Kuala, Kalimantan Selatan</li>
+                    <li><strong class="text-cream-50">WhatsApp:</strong> 083155825152</li>
+                    <li>
+                        <strong class="text-cream-50">Email:</strong>
+                        <span data-email-user="nusareach" data-email-domain="gmail.com">Email tersedia melalui admin</span>
+                    </li>
+                    <li><strong class="text-cream-50">Instagram:</strong> @nusareach</li>
+                    <li><strong class="text-cream-50">Jam Operasional:</strong> 09:00 – 17:00 WITA</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-reveal-item border-t border-cream-200/10 py-4 text-center text-xs text-cream-300">
+            &copy; 2026 Dedak Padi Bekatul. Bersama Mengembangkan Potensi Komoditas Lokal.
+        </div>
+    </footer>
+
+    <!-- Tombol WhatsApp Mengambang -->
+    <a href="https://wa.me/6283155825152?text=Halo+Admin+Dedak+Padi+Bekatul%2C+saya+ingin+bertanya+mengenai+stok+dedak+padi+bekatul."
+       target="_blank"
+       rel="noopener"
+       aria-label="Tanya Admin"
+       class="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-lg border border-emerald-400/30 btn-press">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.87 11.87 0 005.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.85 9.85 0 01-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 7c0 5.46-4.44 9.89-9.97 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+        </svg>
+        <span class="hidden sm:inline">Tanya Admin</span>
+    </a>
+
+    <script defer src="http://dedakpadinusareach.test/js/lenis.min.js?v=1797259169"></script>
+    <script defer src="http://dedakpadinusareach.test/js/gsap.min.js?v=1797260032"></script>
+    <script defer src="http://dedakpadinusareach.test/js/ScrollTrigger.min.js?v=1797260033"></script>
+    <script defer src="http://dedakpadinusareach.test/js/app.js?v=1797260115"></script>
+</body>
+</html>

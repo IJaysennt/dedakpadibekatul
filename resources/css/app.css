@@ -1,0 +1,20 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source "../**/*.blade.php";
+@source "../**/*.js";
+@source "../**/*.vue";
+
+@theme {
+    --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --color-cream-50: #fdfbf7;
+    --color-cream-100: #faf4eb;
+    --color-cream-200: #f3e6d4;
+    --color-cream-300: #e6d0b3;
+    --color-brand-500: #8c5832;
+    --color-brand-600: #6f4222;
+    --color-brand-700: #543017;
+    --color-brand-800: #3d220f;
+    --color-brand-900: #261408;
+}
